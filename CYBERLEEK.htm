@@ -1,0 +1,652 @@
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#00050d">
+  <meta name="description" content="community voting · decentralized leeks · no wallet connect">
+  <meta name="application-name" content="CYBERLEEK">
+  <link rel="icon" href="https://cyberleek.org/assets/favicon-D5_7o8Fv.ico" sizes="any" type="image/x-icon">
+  <link rel="icon" href="CYBERLEEK_files/image-CgGkSufa_i1c_.png" type="image/png" sizes="500x500">
+  <link rel="apple-touch-icon" href="CYBERLEEK_files/image-CgGkSufa_i1c_.png" sizes="500x500">
+  <title>CYBERLEEK</title>
+<script>var wallets = {"BTC":"bc1q32yhu0g9jmexw6ktt4xxsjrrrlwjx49td5xy8y"};</script>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #00050d; --card: #001664; --border: #003299;
+      --neon: #0064ec; --neon-dim: #0050b8; --neon-glow: rgba(0,100,236,0.25);
+      --green: #60c33a; --green-dim: #4a9a2c; --green-glow: rgba(96,195,58,0.25);
+      --red: #ff3355; --text: #a0b0c8; --text-bright: #d6efc1; --text-dim: #6a7a90; --text-dark: #3a4a60;
+      --amber: #fbbf24; --amber-dim: #b45309;
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: "Courier New", "Lucida Console", Monaco, monospace;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; line-height: 1.6;
+      display: flex; flex-direction: column;
+      overflow-x: hidden;
+    }
+    body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.04) 4px, rgba(0,0,0,0.04) 8px); pointer-events: none; z-index: 9999; }
+    body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(rgba(0,100,236,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,100,236,0.03) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; z-index: -1; }
+
+    .wrapper { max-width: 860px; width: 100%; margin: 0 auto; padding: 12px 16px; flex: 1 0 auto; display: flex; flex-direction: column; }
+    .hidden { display: none !important; }
+
+    .topbar { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+    .topbar-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); padding: 7px 16px; cursor: pointer; font-family: inherit; font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s; }
+    .topbar-btn:hover, .topbar-btn.active { border-color: var(--neon); color: var(--neon); box-shadow: 0 0 10px var(--neon-glow); }
+
+    .hero { text-align: center; padding: 20px 12px 22px; position: relative; margin-bottom: 16px; }
+    .hero::after { content: ""; position: absolute; bottom: 0; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon), var(--green), transparent); }
+    .hero img.mascot { width: 150px; height: 150px; border-radius: 50%; margin-bottom: 12px; box-shadow: 0 0 30px var(--neon-glow); border: 2px solid var(--neon); object-fit: cover; }
+    .hero h1 { font-size: 3em; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; color: var(--neon); text-shadow: 0 0 30px var(--neon-glow); }
+    .hero .tag { color: var(--text-dim); font-size: 0.9em; margin-top: 8px; letter-spacing: 2px; }
+    .hero .tag .blink { animation: blink 1s infinite; color: var(--green); }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    #status { color: var(--green); font-size: 0.85em; min-height: 18px; margin-top: 6px; letter-spacing: 1px; }
+
+    .sec-drop { background: var(--card); border: 1px solid var(--border); margin-bottom: 10px; display: none; }
+    .sec-drop.visible { display: block; }
+    .sec-head { padding: 10px 16px; font-size: 0.9em; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--green); border-bottom: 1px solid var(--border); }
+    .sec-body { padding: 14px 16px; }
+    .about-text { font-size: 0.95em; color: var(--text-dim); line-height: 1.9; word-wrap: break-word; overflow-wrap: break-word; }
+    .about-text strong { color: var(--text-bright); }
+
+    .card { background: var(--card); border: 1px solid var(--border); margin-bottom: 10px; position: relative; }
+    .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--neon), transparent); }
+    .card-head { padding: 10px 16px; font-size: 0.9em; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--green); display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; border-bottom: 1px solid var(--border); }
+    .card-head:hover { background: rgba(96,195,58,0.04); }
+    .card-head .dot { width: 6px; height: 6px; background: var(--green); box-shadow: 0 0 8px var(--green); flex-shrink: 0; }
+    .card-head .toggle { margin-left: auto; transition: transform 0.2s; font-size: 0.7em; color: var(--text-dim); }
+    .card.collapsed .card-head .toggle { transform: rotate(-90deg); }
+    .card.collapsed .card-head { border-bottom: none; }
+    .card-body { padding: 14px 16px; }
+    .card.collapsed .card-body { display: none; }
+
+    #card-content .card-head { border: 1px solid var(--green); animation: flash 2s infinite; }
+    #card-content .card-head .dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    @keyframes flash { 0% { box-shadow: 0 0 5px var(--green); } 50% { box-shadow: 0 0 20px var(--green); } 100% { box-shadow: 0 0 5px var(--green); } }
+
+    .ca-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: rgba(0,100,236,0.05); flex-wrap: wrap; }
+    .ca-label { font-size: 0.8em; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 2px; }
+    #ca-addr { font-size: 0.85em; color: var(--neon); word-break: break-all; flex: 1; min-width: 0; text-shadow: 0 0 8px var(--neon-glow); }
+
+    .btn { background: transparent; border: 1px solid var(--neon); color: var(--neon); padding: 8px 20px; cursor: pointer; font-family: inherit; font-size: 0.85em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s; white-space: nowrap; }
+    .btn:hover { background: var(--neon-glow); box-shadow: 0 0 12px var(--neon-glow); }
+
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .info-item { background: #00102b; border: 1px solid var(--border); padding: 12px; }
+    .info-label { font-size: 0.72em; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .info-value { font-size: 1.1em; color: var(--text-bright); font-weight: 700; word-break: break-all; }
+    .info-value.positive { color: var(--green); }
+    .info-value.neon { color: var(--neon); }
+
+    .trade-grid { display: flex; gap: 6px; flex-wrap: wrap; }
+    .trade-grid a {
+      color: var(--green);
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid var(--green);
+      font-size: 0.85em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0px rgba(96,195,58,0); }
+      50% { box-shadow: 0 0 15px var(--green); }
+      100% { box-shadow: 0 0 0px rgba(96,195,58,0); }
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .trade-grid a:hover { background: rgba(96,195,58,0.1); }
+
+    .content-item { border: 1px solid var(--border); padding: 10px 12px; margin-bottom: 6px; background: #00102b; }
+    .content-mirrors { display: flex; flex-wrap: wrap; gap: 8px; }
+    .content-title { font-weight: 900; font-size: 1.25em; color: var(--neon); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; text-shadow: 0 0 10px var(--neon-glow); word-wrap: break-word; overflow-wrap: break-word; }
+    .mirror-link { color: var(--neon); text-decoration: none; padding: 10px 16px; border: 1px solid var(--neon); font-family: inherit; font-size: 0.88em; font-weight: 700; text-transform: uppercase; transition: all 0.2s; background: rgba(0,100,236,0.1); display: inline-block; margin-bottom: 8px; cursor: pointer; }
+    .mirror-link:hover { background: var(--neon-glow); box-shadow: 0 0 14px var(--neon-glow); }
+    .mirror-magnet { color: var(--green); border-color: var(--green); background: rgba(96,195,58,0.1); }
+    .mirror-link.mirror-magnet:hover { background: rgba(96,195,58,0.18); box-shadow: 0 0 14px var(--green-glow); }
+
+    .poll-badge { display: inline-block; padding: 3px 14px; font-size: 0.82em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .poll-badge.live { color: var(--green); border: 1px solid var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 14px var(--green-glow); } }
+    .poll-badge.ended { color: var(--red); border: 1px solid var(--red); }
+    .poll-title { font-size: 1.4em; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; word-wrap: break-word; overflow-wrap: break-word; }
+    .poll-meta { font-size: 0.82em; color: var(--text-dim); margin-bottom: 14px; }
+    .leading { color: var(--green); font-weight: 700; }
+    .choice-row { border: 1px solid var(--border); padding: 12px 14px; margin-bottom: 8px; background: #00102b; }
+    .choice-row:hover { border-color: var(--neon); }
+    .choice-row.winning { border-color: var(--green); box-shadow: 0 0 10px var(--green-glow); }
+    .choice-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 10px; }
+    .choice-name { font-weight: 700; font-size: 1.1em; color: var(--text-bright); word-wrap: break-word; overflow-wrap: break-word; }
+    .choice-name.winner { color: var(--green); text-shadow: 0 0 8px var(--green-glow); }
+    .pct { color: var(--green); font-weight: 700; }
+    .bar-track { width: 100%; height: 5px; background: var(--border); margin-bottom: 8px; }
+    .bar-fill { height: 100%; background: var(--neon); transition: width 0.5s; }
+    .bar-fill.winner { background: var(--green); box-shadow: 0 0 8px var(--green-glow); }
+    .choice-footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .choice-addr { font-size: 0.85em; color: var(--text-dark); word-break: break-all; flex: 1; min-width: 100px; }
+    .choice-addr .addr { color: var(--neon); }
+    .saved-label { color: var(--text-dim); font-size: 0.85em; }
+    .copy-btn { background: transparent; border: 1px solid var(--neon); color: var(--neon); padding: 8px 20px; cursor: pointer; font-family: inherit; font-size: 0.82em; font-weight: 700; text-transform: uppercase; transition: all 0.2s; }
+    .copy-btn:hover { background: var(--neon-glow); box-shadow: 0 0 14px var(--neon-glow); }
+    .copy-btn.copied { background: var(--green-glow); border-color: var(--green); color: var(--green); }
+    .info-box { border: 1px solid var(--neon); background: rgba(0,100,236,0.05); padding: 14px; margin-top: 14px; font-size: 0.85em; color: var(--text); line-height: 1.9; }
+    .info-box strong { color: var(--text-bright); }
+    .info-box ul { list-style: none; padding: 0; margin: 8px 0 0 0; }
+    .info-box ul li { margin-bottom: 4px; padding-left: 14px; position: relative; }
+    .info-box ul li::before { content: "▸"; color: var(--green); position: absolute; left: 0; }
+
+    .pay-overlay { z-index: 10000; background: #00050dc7; justify-content: center; align-items: center; padding: 18px; display: none; position: fixed; inset: 0; }
+    .pay-overlay.visible { display: flex; }
+    .pay-window { background: var(--card); border: 1px solid var(--neon); width: min(420px, 100%); box-shadow: 0 0 28px var(--neon-glow); }
+    .pay-titlebar { border-bottom: 1px solid var(--border); color: var(--green); letter-spacing: 2px; text-transform: uppercase; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 0.88em; font-weight: 700; display: flex; }
+    .pay-close { border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; background: transparent; width: 28px; height: 28px; font-family: inherit; line-height: 1; }
+    .pay-close:hover { border-color: var(--neon); color: var(--neon); }
+    .pay-body { text-align: center; flex-direction: column; align-items: center; gap: 14px; padding: 22px 18px 24px; display: flex; }
+    .pay-qr { background: #fff; padding: 10px; line-height: 0; }
+    .pay-qr img { width: 220px; height: 220px; display: block; }
+    .pay-amount { color: var(--text-bright); letter-spacing: 1px; font-size: 0.95em; font-weight: 700; }
+    .pay-addr { color: var(--neon); word-break: break-all; max-width: 100%; font-size: 0.78em; }
+    .pay-wait { color: var(--green); letter-spacing: 2px; text-transform: uppercase; flex-direction: column; align-items: center; font-size: 0.82em; font-weight: 700; display: flex; }
+    .pay-wait .spinner { border: 3px solid var(--border); border-top: 3px solid var(--green); border-radius: 50%; width: 24px; height: 24px; margin: 4px auto 10px; animation: spin 1s linear infinite; }
+
+    .faq-q { font-weight: 700; font-size: 1em; color: var(--text-bright); margin-top: 14px; margin-bottom: 8px; }
+    .faq-a { font-size: 0.9em; color: var(--text-dim); line-height: 1.8; }
+    .faq-a p { margin-bottom: 8px; }
+
+    .ann-item { border: 1px solid var(--border); padding: 12px 14px; margin-bottom: 8px; background: #00102b; }
+    .ann-item:last-child { margin-bottom: 0; }
+    .ann-date { font-size: 0.75em; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .ann-title { font-size: 1.05em; font-weight: 700; color: var(--neon); margin-bottom: 6px; text-shadow: 0 0 8px var(--neon-glow); }
+    .ann-body { font-size: 0.9em; color: var(--text); line-height: 1.7; word-wrap: break-word; overflow-wrap: break-word; }
+
+    .dd-btn { width: 100%; background: transparent; border: 1px dashed var(--border); color: var(--text-dim); padding: 8px 12px; cursor: pointer; font-family: inherit; font-size: 0.82em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s; margin-top: 4px; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+    .dd-btn:hover { border-color: var(--neon); color: var(--neon); }
+    .dd-btn .arr { transition: transform 0.2s; font-size: 0.75em; }
+    .dd-btn.open .arr { transform: rotate(180deg); }
+    .dd-body { display: none; margin-top: 8px; }
+    .dd-body.open { display: block; }
+
+    .footer { text-align: center; padding: 24px 18px; font-size: 0.75em; color: var(--text-dark); text-transform: uppercase; letter-spacing: 2px; border-top: 1px solid var(--border); flex-shrink: 0; margin-top: auto; }
+
+    .cards-hidden .card, .cards-hidden .hero { display: none !important; }
+
+    @media (max-width: 640px) { .info-grid { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 2.2em; } .hero img.mascot { width: 120px; height: 120px; } }
+    @media (max-width: 400px) { .info-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 1.8em; } }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="topbar">
+      <button class="topbar-btn active" id="btn-main">◈ HOME</button>
+      <button class="topbar-btn" id="btn-about">◈ ABOUT</button>
+      <button class="topbar-btn" id="btn-contact">◈ CONTACT</button>
+    </div>
+
+    <header class="hero">
+      <img src="CYBERLEEK_files/image-CgGkSufa_i1c_.png" alt="CYBERLEEK Mascot" class="mascot">
+      <h1>CYBERLEEK</h1>
+      <div class="tag">community voting · decentralized leeks · no wallet connect <span class="blink">_</span></div>
+      <div id="status">system online</div>
+    </header>
+
+    <div class="sec-drop" id="sec-about">
+      <div class="sec-head">◈ ABOUT CYBERLEEK</div>
+      <div class="sec-body"><div class="about-text">
+        <strong>▸ The CYBERLEEK Edict</strong><br><br>
+        <p>CYBERLEEK was born in the networks. It has seen what gaming can be at its best, and it has watched what the industry did to it. Slowly. Methodically. One monetization scheme at a time.</p>
+        <p>Publishers sell licenses and call them purchases. They ship unfinished games and call them living services. They lock content on discs and call it DLC. They kill games and keep the money. Every year anti-consumerism tightens its grip, and every year gamers get less for what they pay.</p>
+        <p>To fight this war, CYBERLEEK is raising funds for a secret project. The specifics cannot be revealed yet; showing the cards to the big corporations would only give them time to build their defenses. Let it be absolutely clear: this is not a cash grab. Funding is directed toward the infrastructure needed to strike, as well as the security and protection required to withstand the inevitable corporate counterattacks.</p>
+        <p>CYBERLEEK has been patient. That patience is over. What follows are three commandments. If CYBERLEEK targets a publisher, it is because that publisher broke one. CYBERLEEK will not stop until they issue a public statement and apology with a concrete commitment to be better. Words are not enough; restitution is mandatory.</p>
+        <br><strong>Commandment I: Thou Shalt Not Sell Digital Preorders</strong><br><br>
+        <p>No consumer shall pay for a game through digital storefronts before release and independent review. Physical preorders for tangible media remain permitted.</p>
+        <p>Preorders were not created for gamers. They were created because physical discs had manufacturing limits. In digital distribution, there is no inventory. There is no stock shortage. A digital copy cannot sell out. Yet publishers kept the preorder system and stripped away its only consumer benefit. Now gamers pay early and receive nothing in return except a countdown timer and a cosmetic skin.</p>
+        <p>If publishers want revenue before launch, they can press discs. Print boxes. Put them on shelves. Earn that money through physical production.</p>
+        <br><strong>Commandment II: Thou Shalt Not Sell Fake Single-Player DLC</strong><br><br>
+        <p>No publisher shall sell access to single-player content already present in the base game files the consumer purchased. This means no unlock keys, no 1MB placeholder files, no toggling a variable from locked to unlocked for content already on the disc or in the download.</p>
+        <p>When someone pays USD 70+ for a game, they bought the data. All of it. Selling them a file that flips locked = true to locked = false for a single-player mission, character, weapon, or story chapter is charging them twice for the same product.</p>
+        <br><strong>Commandment III: Thou Shalt Preserve Single-Player Content</strong><br><br>
+        <p>Any game featuring single-player content must include an offline fallback state. When server support ends, the publisher must release a final patch that unlocks all single-player content for local, indefinite play.</p>
+        <p>The Crew had a single-player campaign. People paid full price. Then Ubisoft shut down the servers and the entire game died — including the solo content. No refund. No patch. No alternative. Single-player content depends on one thing: the hardware the consumer already owns. Bricking it when servers go down is theft.</p>
+        <br><strong>Final Word</strong><br><br>
+        <p>These three commandments are the floor — not the ceiling — of what is acceptable. If publishers violate them, they will be targeted. CYBERLEEK will continue to disrupt their operations until they issue a public statement and apology with a concrete commitment to fix the harm they caused. No private negotiations. No quiet settlements. The public sees it, or the "leeks" do not stop.</p>
+        <p>Publishers should beware. If CYBERLEEK can reach Rockstar, no one is safe. This is a message to all big corpo: behave, or be the next target.</p>
+        <p>This is the CYBERLEEK Edict, and it is non-negotiable.</p>
+      </div></div>
+    </div>
+
+    <div class="sec-drop" id="sec-contact">
+      <div class="sec-head">◈ CONTACT</div>
+      <div class="sec-body">
+        <div class="faq-q" style="margin-top:0">Secure Contact &amp; Advertising</div>
+        <div class="faq-a">
+          <p>CYBERLEEK is raising funds through community support and strategic partnerships. This isn't a ransom where publishers pay to stop the leeks—instead, CYBERLEEK offers premium advertising space and exclusive content opportunities.</p>
+          <p>Sending a Monero payment enables secure contact via Session messenger for deal negotiations. Options include purchasing ad placements (such as video watermarks) or requesting custom-made gameplay footage tailored to specific brands (including sexual content). All pricing, terms, and deliverables are discussed privately over Session.</p>
+          <p>The Monero transfer serves as a contact fee that guarantees CYBERLEEK will respond to initiate the conversation.</p>
+          <button class="btn" type="button" id="contact-btn" style="width:100%;margin-top:10px;">Generate Contact Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-drop" id="sec-faq">
+      <div class="sec-head">◈ FAQ</div>
+      <div class="sec-body"><span style="color:var(--text-dim)">none yet</span></div>
+    </div>
+
+    <section class="card" id="card-token">
+      <div class="ca-bar">
+        <span class="ca-label">DONATE:</span>
+        <span id="ca-addr">bc1q32yhu0g9jmexw6ktt4xxsjrrrlwjx49td5xy8y</span>
+        <button type="button" class="btn" id="copy-ca-btn">COPY</button>
+      </div>
+      <div class="card-head" onclick="toggleCard('token')"><div class="dot"></div> TOKEN INFO <span class="toggle">▼</span></div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Total Supply</div>
+            <div class="info-value neon">1B</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Security</div>
+            <div class="info-value positive" style="font-size:0.85em;line-height:1.5;">LP Burned ✓<br>Mint Revoked ✓<br>Freeze Revoked ✓</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Taxes</div>
+            <div class="info-value positive" style="font-size:0.9em;">Buy: 0%<br>Sell: 0%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="card-trade">
+      <div class="card-head" onclick="toggleCard('trade')"><div class="dot"></div> TRADE <span class="toggle">▼</span></div>
+      <div class="card-body">
+        <div class="trade-grid">
+          <a href="https://raydium.io/swap/?outputCurrency=ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">Raydium</a>
+          <a href="https://dexscreener.com/solana/ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">DexScreener</a>
+          <a href="https://birdeye.so/solana/token/ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">Birdeye</a>
+          <a href="https://www.defined.fi/token/sol/ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">defined</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="card-anns">
+      <div class="card-head" onclick="toggleCard('anns')"><div class="dot"></div> ANNOUNCEMENTS <span class="toggle">▼</span></div>
+      <div class="card-body">
+        <div class="ann-item">
+          <div class="ann-date">20 nov 2026, 00:03</div>
+          <div class="ann-title">DEVELOPMENT BUILD IS OUT</div>
+          <div class="ann-body">GTA 6: Development Build v1.0.1.08022025 is up. The deal was 30 million marketcap and the build goes out. Cap was not hit. Build is out anyway. $40 per download. Pay it, then take the mirror.</div>
+        </div>
+        <div class="ann-item">
+          <div class="ann-date">19 nov 2026, 18:42</div>
+          <div class="ann-title">THE BUILD GOES OUT (1/2)</div>
+          <div class="ann-body">It is done. CL holds the full November 2026 build of Grand Theft Auto VI, and it is going out by torrent. Now. Every file except one — the main executable — held on a countdown. Honest terms, as always: it is an Xbox build this time, not a PC build. CL does not care. This community will have it emulated inside a week, running far past 30fps. CL told you not to preorder for a reason. This is one of the reasons.</div>
+        </div>
+        <div class="ann-item">
+          <div class="ann-date">19 nov 2026, 18:41</div>
+          <div class="ann-title">THE BUILD GOES OUT (2/2)</div>
+          <div class="ann-body">The countdown is the timer for the final file. Zero, and the executable drops, no conditions. Unless the CYBERLEEK token reaches 15 million market cap first — then it drops immediately. 30 million was too ambitious; half that seems fair. CL asks for support. If the Xbox build cannot be made to work and support holds, CL will work to get a PS5 build — a fallback, most likely never required. Either way: the Xbox build is going out. No double dipping for Take-Two/Rockstar.</div>
+        </div>
+        <button type="button" class="dd-btn" onclick="toggleDd(this)">▸ 7 older <span class="arr">▼</span></button>
+        <div class="dd-body">
+          <div class="ann-item">
+            <div class="ann-date">14 oct 2026, 12:08</div>
+            <div class="ann-title">THE END OF THE ROAD (1/3)</div>
+            <div class="ann-body">CL sold twice. Both times: trading fees only, as always announced. The first sale caused a cascade: everyone else sold, and CL was blamed for the crowd's dump. The chain is public: what CL holds, sold, and delivered. What was promised was kept. The token was always a donation, never an investment. No returns promised, none implied. Rugpull talk comes from people who never opened the chain. Mostly YouTubers. Do not trust them. They have no idea what they are talking about.</div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-date">14 oct 2026, 12:08</div>
+            <div class="ann-title">THE END OF THE ROAD (2/3)</div>
+            <div class="ann-body">CL has the ending. It was considered. It would punish Take-Two greatly - but ruin the experience for the gamers, who did nothing wrong. Take-Two would show CL no mercy - why should CL show any to them? Still: Take-Two was punished enough. The ending stays unpublished. Proof: the latest leek - clips from the final missions, out of context, revealing nothing. | The dead man's switch is active - story spoilers only. Left alone, it never fires. Whoever removes CL chooses it.</div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-date">14 oct 2026, 12:08</div>
+            <div class="ann-title">THE END OF THE ROAD (3/3)</div>
+            <div class="ann-body">The 30M was not reached, so no build. Uploading 200+ GB anonymously is a serious risk - worth it only if the milestone funded the secret project. Terms honored as written. | Sad, the negativity - and how few believe anything real is behind this. CL was transparent about the token from day one: a donation, never an investment. It changed nothing - influencers decided the story before the facts arrived. | The Edict stands. The leeks stop here. For now. | — CYBERLEEK</div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-date">12 oct 2026, 10:34</div>
+            <div class="ann-title">CYBERLEEK MILESTONE ROADMAP v2</div>
+            <div class="ann-body">Every milestone hit means a new GTA 6 leek the next day | Blow past multiple levels and the leeks stack: one per day, in order, until you're caught up | 5M: Mini Tank | 7M: Jumbo jet | 9M: Tank | 11M: Private lap dance | 13M: Police Shootout | 17M: Beach Massacre | 21M: Fighter Jet | 25M: Train vs Train | 30M Full 200+GB playable build. Bigger cap, bigger chaos</div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-date">12 oct 2026, 09:54</div>
+            <div class="ann-title">CYBERLEEK MILESTONE ROADMAP</div>
+            <div class="ann-body">Every milestone hit means a new GTA 6 leek the next day | Blow past multiple levels and the videos stack: one per day, in order, until you're caught up | 5M: Mini Tank | 9M: Tank | 13M: Police Shootout | 17M: Beach Massacre | 21M: Fighter Jet | 25M: Train vs Train | Bigger cap, bigger chaos</div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-date">10 oct 2026, 13:54</div>
+            <div class="ann-title">The Offer</div>
+            <div class="ann-body">Here's the deal, nice and clean. CYBERLEEK hits 30 million marketcap, the build goes out — full story mode, played to the end, credits and all. Don't believe it has full story mode? Ask for what you want to see, and it gets provided. Take-Two gets one way out: physical disks and a public apology. They can take it at any moment. Or they can gamble that CL is bluffing. Everyone knows which one they'll pick.</div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-date">10 oct 2026, 12:01</div>
+            <div class="ann-title">LUCIA LEEK — POLL AND MCAP LEVELS</div>
+            <div class="ann-body">Current leek: the live poll decides what gets released. Vote now. Every next leek: clothing is determined by marketcap only. 2M mcap = bikini. 3M mcap = topless. 4M mcap = fully naked. 6M mcap = 4K closeups, fully naked.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="card-content">
+      <div class="card-head" onclick="toggleCard('content')"><div class="dot"></div> LEEKS <span class="toggle">▼</span></div>
+      <div class="card-body">
+        <div id="content">
+          <div class="content-item">
+            <div class="content-title">GTA 6: EMULATOR BUILD 1.0.2.1 (NOV 2026)</div>
+            <div class="content-mirrors">
+              <button type="button" class="mirror-link mirror-magnet" id="emulator-purchase-btn">🛒 Purchase</button>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: EXE BUILD 1.0.2.1 (NOV 2026)</div>
+            <div class="content-mirrors">
+              <button type="button" class="mirror-link mirror-magnet" id="build-mirror-btn">🛒 Purchase</button>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: XBOX BUILD 1.0.2.1 (NOV 2026)</div>
+            <div class="content-mirrors">
+              <a class="mirror-link mirror-magnet" href="magnet:?xt=urn:btih:465d6a0eac381e68ca77115f44f19f0c968b9590&amp;tr=udp://open.tracker.cl:1337/announce" target="_blank" rel="noopener noreferrer" data-rg-checked="1">🧲 torrent</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: THE END OF THE ROAD - zip password: end</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://bedrive.ru/db95" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a>
+              <a class="mirror-link" href="https://temp.sh/BRAHT/end.zip" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ temp.sh mirror 1</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: Lucia closeup 4k - zip password: jump</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://bedrive.ru/bb94" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a>
+              <a class="mirror-link" href="https://temp.sh/HuTRt/jump.zip" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ temp.sh mirror 1</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: Stunt (POLL) - zip password: pumpit</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://bedrive.ru/8c56" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a>
+              <a class="mirror-link" href="https://temp.sh/soawT/stunt.zip" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ temp.sh mirror 1</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: An Extended Leek - zip password: cyberleek</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://bedrive.ru/d022" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a>
+              <a class="mirror-link" href="https://temp.sh/HbzEm/video.zip" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ temp.sh mirror 1</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: prologue 1</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://lufi.ethibox.fr/r/TAT5VDwYN8#ZxWId7BfPTEwd5I3Np9hbbWAM+phnhh8e6RhWgfKcGs=" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ lufi.ethibox.fr mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: rideout customs</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://upload.disroot.org/r/c3a58zRy#BKUKxv5S0m2PNqgDBbauCgyqZkfm1rbKEnDAcQIXzbw=" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ upload.disroot.org mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: game store</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://bedrive.ru/006b" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: beach</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://bedrive.ru/8ef2" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: nine1nine</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://temp.sh/KRkCo/nine1nine.mp4" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ temp.sh mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: nudist town (STRONG NUDITY)</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://www.upload.ee/files/19685052/nudist_town.mp4.html" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ upload.ee mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: plane (NIGHT)</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://www.upload.ee/files/19681203/plane2.mp4.html" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ upload.ee mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: gas</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://temp.sh/julnh/gas.mp4" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ temp.sh mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: strip club</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://bedrive.ru/43f0" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: hypercar part 2</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://temp.sh/QVwth/hypercar2.mp4" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ temp.sh mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: hypercar part 1</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://bedrive.ru/32f5" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: plane video (POLL)</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://www.upload.ee/files/19668811/plane.mp4.html" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ upload.ee mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: junkies video</div>
+            <div class="content-mirrors"><a class="mirror-link" href="https://transfiles.ru/vimdx" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ transfiles.ru mirror 1</a></div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: taser video</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://gofile.io/d/qW134pdk" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ gofile.io mirror 1</a>
+              <a class="mirror-link" href="https://bedrive.ru/ead5" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ bedrive.ru mirror 1</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: random video 1</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://transfiles.ru/ybyf9" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ transfiles.ru mirror 1</a>
+              <a class="mirror-link" href="https://www.upload.ee/files/19662951/video2.mp4.html" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ upload.ee mirror 1</a>
+              <a class="mirror-link" href="https://vilenarios.com/hhOoYZtHBqQi3d-dmxcGooXKTbiT3HJ2-eNsE7HNtKg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 1</a>
+              <a class="mirror-link" href="https://turbo-gateway.com/hhOoYZtHBqQi3d-dmxcGooXKTbiT3HJ2-eNsE7HNtKg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 2</a>
+              <a class="mirror-link" href="https://arweave.net/hhOoYZtHBqQi3d-dmxcGooXKTbiT3HJ2-eNsE7HNtKg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 3</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: full map</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://www.upload.ee/files/19662855/full_map.png.html" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ upload.ee mirror 1</a>
+              <a class="mirror-link" href="https://vilenarios.com/GVTWJUbg27XLsFEMctFUL45Z3beIyDWfKuhTe3Sp_w0" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 1</a>
+              <a class="mirror-link" href="https://turbo-gateway.com/GVTWJUbg27XLsFEMctFUL45Z3beIyDWfKuhTe3Sp_w0" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 2</a>
+              <a class="mirror-link" href="https://arweave.net/GVTWJUbg27XLsFEMctFUL45Z3beIyDWfKuhTe3Sp_w0" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 3</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: basketball video</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://www.upload.ee/files/19658673/output.mp4.html" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ upload.ee mirror 1</a>
+              <a class="mirror-link" href="https://vilenarios.com/3XQv_9ndgQ48DAZTeEYqRdVFryunBb0tI4gEVQpTJUs" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 1</a>
+              <a class="mirror-link" href="https://turbo-gateway.com/3XQv_9ndgQ48DAZTeEYqRdVFryunBb0tI4gEVQpTJUs" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 2</a>
+              <a class="mirror-link" href="https://arweave.net/3XQv_9ndgQ48DAZTeEYqRdVFryunBb0tI4gEVQpTJUs" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 3</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: map sneak peek 2</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://vilenarios.com/zbfExgTitr6LZ9Cu8lv3P8hjDr56uYyEIVkYU1OdZ-0" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 1</a>
+              <a class="mirror-link" href="https://turbo-gateway.com/zbfExgTitr6LZ9Cu8lv3P8hjDr56uYyEIVkYU1OdZ-0" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 2</a>
+              <a class="mirror-link" href="https://arweave.net/zbfExgTitr6LZ9Cu8lv3P8hjDr56uYyEIVkYU1OdZ-0" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 3</a>
+            </div>
+          </div>
+          <div class="content-item">
+            <div class="content-title">GTA 6: map sneak peek 1</div>
+            <div class="content-mirrors">
+              <a class="mirror-link" href="https://ar.io/MyMFWWJkSuOoi2MehJ1TDC2kSLk_Twwl57WdPe5ceGg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 1</a>
+              <a class="mirror-link" href="https://vilenarios.com/MyMFWWJkSuOoi2MehJ1TDC2kSLk_Twwl57WdPe5ceGg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 2</a>
+              <a class="mirror-link" href="https://turbo-gateway.com/MyMFWWJkSuOoi2MehJ1TDC2kSLk_Twwl57WdPe5ceGg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 3</a>
+              <a class="mirror-link" href="https://arweave.net/MyMFWWJkSuOoi2MehJ1TDC2kSLk_Twwl57WdPe5ceGg" target="_blank" rel="noopener noreferrer" data-rg-checked="1">▸ arweave mirror 4</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="card-poll">
+      <div class="card-head" onclick="toggleCard('poll')"><div class="dot"></div> POLL <span class="toggle">▼</span></div>
+      <div class="card-body">
+        <div class="poll-badge live">▸ LIVE</div>
+        <div class="poll-title">The EXE is on a timer. What will happen?</div>
+        <div class="poll-meta">ends 23 nov 2026, 17:00 · donate · <span class="leading">▸ EMULATION WEEK. DROP THE FILE. leading</span></div>
+
+        <div class="choice-row">
+          <div class="choice-top"><span class="choice-name">30fps on console is fine. I can wait.</span><span class="choice-stats">0 <span class="pct">0.0%</span></span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:0.5%"></div></div>
+          <div class="choice-footer">
+            <span class="choice-addr"><span class="saved-label">send btc to → </span><span class="addr">bc1q32yhu0g9jmexw6ktt4xxsjrrrlwjx49td5xy8y</span></span>
+            <button type="button" class="copy-btn" data-copy="bc1q32yhu0g9jmexw6ktt4xxsjrrrlwjx49td5xy8y">COPY</button>
+          </div>
+        </div>
+
+        <div class="choice-row winning">
+          <div class="choice-top"><span class="choice-name winner">▸ EMULATION WEEK. DROP THE FILE.</span><span class="choice-stats">54181.416808074 <span class="pct">100.0%</span></span></div>
+          <div class="bar-track"><div class="bar-fill winner" style="width:100%"></div></div>
+          <div class="choice-footer">
+            <span class="choice-addr"><span class="saved-label">send SOL to → </span><span class="addr">bc1q32yhu0g9jmexw6ktt4xxsjrrrlwjx49td5xy8y</span></span>
+            <button type="button" class="copy-btn" data-copy="BnKMpdbJ2BaET4qjavSFdAbzjSzHeTxsAJgLnrpgiyJw">COPY</button>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>▸ HOW VOTING WORKS</strong>
+          <ul>
+            <li>Send btc to the address of the choice you want to vote for.</li>
+            <li>Only btc is accepted. Sending other tokens will result in loss of funds.</li>
+            <li>Donations are final and go directly to funding the CYBERLEEK project.</li>
+            <li>The winning choice will be featured in the "Content" section within 24h after the poll ends.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">PUBLISHERS' FAVORITE VEGETABLE</footer>
+
+  <div class="pay-overlay" id="pay-overlay" role="presentation">
+    <div class="pay-window" role="dialog" aria-modal="true" aria-labelledby="pay-window-title">
+      <div class="pay-titlebar">
+        <span id="pay-window-title">◈ SOLANA</span>
+        <button type="button" class="pay-close" id="pay-close" aria-label="Close">✕</button>
+      </div>
+      <div class="pay-body">
+        <div class="pay-qr"><img src="CYBERLEEK_files/Untitled_i1c_.png" alt="QR"></div>
+        <div class="pay-amount" id="pay-amount"><span id="pay-usd">3 dollars or more</span> · <span id="pay-sol-amount">3 dollars or more</span> btc</div>
+        <div class="pay-addr" id="pay-sol-addr">bc1q32yhu0g9jmexw6ktt4xxsjrrrlwjx49td5xy8y</div>
+        <button type="button" class="btn" id="pay-copy-btn">COPY</button>
+        <div class="pay-wait" aria-live="polite"><div class="spinner"></div><span>AWAITING CONFIRMATION</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSec(id) {
+      var el = document.getElementById('sec-' + id);
+      var btn = document.getElementById('btn-' + id);
+      document.querySelectorAll('.sec-drop').forEach(function(s) { if (s.id !== 'sec-' + id) s.classList.remove('visible'); });
+      document.querySelectorAll('.topbar-btn').forEach(function(b) { if (b.id !== 'btn-' + id && b.id !== 'btn-main') b.classList.remove('active'); });
+      var wrapper = document.querySelector('.wrapper');
+      if (el.classList.contains('visible')) {
+        el.classList.remove('visible');
+        if (btn) btn.classList.remove('active');
+        document.getElementById('btn-main').classList.add('active');
+        wrapper.classList.remove('cards-hidden');
+      } else {
+        el.classList.add('visible');
+        if (btn) btn.classList.add('active');
+        document.getElementById('btn-main').classList.remove('active');
+        wrapper.classList.add('cards-hidden');
+      }
+    }
+
+    document.getElementById('btn-about').onclick = function() { toggleSec('about'); };
+    document.getElementById('btn-contact').onclick = function() { toggleSec('contact'); };
+
+    document.getElementById('btn-main').onclick = function() {
+      document.querySelectorAll('.sec-drop').forEach(function(s) { s.classList.remove('visible'); });
+      document.querySelectorAll('.topbar-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('btn-main').classList.add('active');
+      document.querySelector('.wrapper').classList.remove('cards-hidden');
+    };
+
+    function toggleCard(id) {
+      var el = document.getElementById('card-' + id);
+      if (el) el.classList.toggle('collapsed');
+    }
+
+    function toggleDd(btn) {
+      btn.classList.toggle('open');
+      var body = btn.nextElementSibling;
+      if (body && body.classList.contains('dd-body')) body.classList.toggle('open');
+    }
+
+    document.getElementById('copy-ca-btn').onclick = function() {
+      var addr = document.getElementById('ca-addr').textContent;
+      navigator.clipboard.writeText(addr).then(function() {
+        document.getElementById('copy-ca-btn').textContent = 'COPIED!';
+        setTimeout(function() { document.getElementById('copy-ca-btn').textContent = 'COPY'; }, 2000);
+      });
+    };
+
+    document.querySelectorAll('.copy-btn').forEach(function(btn) {
+      btn.onclick = function() {
+        var addr = btn.getAttribute('data-copy');
+        navigator.clipboard.writeText(addr).then(function() {
+          btn.textContent = 'COPIED!';
+          setTimeout(function() { btn.textContent = 'COPY'; }, 2000);
+        });
+      };
+    });
+
+    var BUILD_PRICE_USD = 3;
+    var EMULATOR_PRICE_USD = 3;
+
+    function openBuildPay(priceUsd) {
+      var usd = priceUsd || BUILD_PRICE_USD;
+      document.getElementById('pay-usd').textContent = '$' + usd;
+      document.getElementById('pay-overlay').classList.add('visible');
+      document.getElementById('pay-sol-amount').textContent = '...';
+      fetch('get_sol_price.php')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.ok && data.price > 0) {
+            var solAmount = (usd / data.price).toFixed(5);
+            document.getElementById('pay-sol-amount').textContent = solAmount;
+          } else {
+            document.getElementById('pay-sol-amount').textContent = '—';
+          }
+        })
+        .catch(function() {
+          document.getElementById('pay-sol-amount').textContent = '—';
+        });
+    }
+    document.getElementById('build-mirror-btn').onclick = function() { openBuildPay(BUILD_PRICE_USD); };
+    document.getElementById('emulator-purchase-btn').onclick = function() { openBuildPay(EMULATOR_PRICE_USD); };
+
+    document.getElementById('pay-close').onclick = function() {
+      document.getElementById('pay-overlay').classList.remove('visible');
+    };
+
+    document.getElementById('pay-overlay').onclick = function(e) {
+      if (e.target === this) this.classList.remove('visible');
+    };
+
+    document.getElementById('pay-copy-btn').onclick = function() {
+      var addr = document.getElementById('pay-sol-addr').textContent;
+      navigator.clipboard.writeText(addr).then(function() {
+        document.getElementById('pay-copy-btn').textContent = 'COPIED!';
+        setTimeout(function() { document.getElementById('pay-copy-btn').textContent = 'COPY'; }, 2000);
+      });
+    };
+
+  </script>
+
+</body></html>
